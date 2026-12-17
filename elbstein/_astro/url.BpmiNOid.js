@@ -1,0 +1,1 @@
+const r="/Portfolio/elbstein/".replace(/\/$/,""),c=(t="/")=>`${r}${t.startsWith("/")?t:`/${t}`}`,e=(t,s=1600)=>{if(!t)return"";if(typeof t=="object"&&t.src)return t.src;const o=typeof t=="object"?t.name:t;return c(`/img/${o}-${s}.webp`)},n=t=>typeof t=="object"&&t.src?"":`${e(t,800)} 800w, ${e(t,1600)} 1600w`;export{n as a,e as b,c as u};
