@@ -62,8 +62,8 @@ body.lock{overflow:hidden}
 <div class="wrap">
   <header>
     <div class="brand">Portfolio</div>
-    <h1>Two websites, <em>built and tested</em>.</h1>
-    <p class="lead">An online shop with a scent advisor and test checkout, and a café site with table booking and an owner dashboard. Both run live below; scroll and click inside.</p>
+    <h1>Three websites, <em>built and tested</em>.</h1>
+    <p class="lead">An online shop with a scent advisor and test checkout, a café site with table booking and an owner dashboard, and a German kitchen studio site with a budget planner and content approval. All three run live below; scroll and click inside.</p>
   </header>
 
   <main class="projects">
@@ -113,6 +113,29 @@ body.lock{overflow:hidden}
         </div>
       </div>
     </article>
+    <article class="proj wide">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span>Live demo · scroll and click inside</span></div>
+        <div class="screen"><iframe data-url="elbform/" title="Kitchen studio website, live demo"></iframe><button class="close" type="button" aria-label="Close full screen">Close ✕</button></div>
+      </div>
+      <div class="wide-text">
+        <div>
+          <span class="tag">Concept project · kitchen studio · German</span>
+          <h2>A kitchen studio with planner, booking and content approval</h2>
+          <p>Five kitchen collections with their own pages. Visitors combine fronts and worktops, calculate a budget and book a consultation. Editors change texts and prices, check them in a preview, and a second person approves them before they go live.</p>
+          <button class="open" type="button">Open the site full screen</button>
+        </div>
+        <div>
+          <ul class="feat">
+            <li>Built with Astro; all content in JSON files, separate from the design</li>
+            <li>Same content and components in two design styles (switch top right)</li>
+            <li>Admin: redaktion / elbform-demo, then freigabe / elbform-demo</li>
+            <li>29 Playwright tests; Lighthouse 100 for performance, accessibility and best practices</li>
+          </ul>
+          <div class="meta"><span>Fictional business</span><span>Desktop + mobile</span><span>Tested with Playwright</span></div>
+        </div>
+      </div>
+    </article>
   </main>
 
   <footer>Hilal Studio · Websites and promo videos for small businesses</footer>
@@ -127,7 +150,7 @@ document.querySelectorAll(".play").forEach(function(b){b.addEventListener("click
   function decode(id){var raw=atob(document.getElementById(id).textContent.trim()),u=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);return new TextDecoder().decode(u);}
   document.querySelectorAll(".browser").forEach(function(br){
     var f=br.querySelector("iframe"),box=f.parentNode,row=br.closest(".proj");
-    function load(){if(!f.srcdoc)f.srcdoc=decode(f.dataset.src);}
+    function load(){if(f.dataset.url){if(!f.getAttribute("src"))f.src=f.dataset.url;return;}if(!f.srcdoc)f.srcdoc=decode(f.dataset.src);}
     if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();io.disconnect();}});},{rootMargin:"400px"});io.observe(br);}else load();
     function fit(){var w=box.clientWidth,h=box.clientHeight,on=br.classList.contains("fs"),small=w<600&&!on;
       var iw=small?390:(on&&w<820?w:1440),s=w/iw;f.style.width=iw+"px";f.style.height=(h/s)+"px";f.style.transform="scale("+s+")";}
